@@ -1,0 +1,38 @@
+
+
+const express = require("express");
+const app = express();
+
+app.use(express.urlencoded());
+
+
+const PORT = 3000;
+
+const students = [
+    { id: 1, name: "sumit", age: 22 },
+    { id: 2, name: "amit", age: 24 },
+    { id: 3, name: "sujit", age: 28 },
+];
+
+// Saare students ko get karne ke liye
+app.get("/", (req, res) => {
+    res.status(200).json(students);
+});
+
+app.get("/:id", (req, res) => {
+   
+    const studentID = parseInt(req.params.id);
+
+ 
+    const student = students.find((u) => u.id === studentID);
+
+    if (!student) {
+         res.status(404).send("Student not found");
+    }
+
+         res.status(200).json({
+          message: "student found",
+          student : student,
+         });
+
+});
